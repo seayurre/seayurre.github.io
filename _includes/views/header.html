@@ -33,6 +33,12 @@
           </label>
 
           <div class="trigger">
+            {%- comment -%} Site-wide Main / Blog / CV links (_data/navigation.yml) {%- endcomment -%}
+            {%- for item in site.data.navigation.main -%}
+              <a class="page-link nav-main{% if item.key == 'blog' and page.url contains '/blog/' %} is-active{% endif %}" href="{{ item.url | relative_url }}">{{ item.title | upcase | escape }}</a>
+            {%- endfor -%}
+            <span class="page-link nav-sep" aria-hidden="true"></span>
+
             {%- for path in page_paths -%}
               {%- assign my_page = site.pages | where: "path", path | first -%}
               {%- if my_page.title -%}

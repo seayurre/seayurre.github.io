@@ -1,0 +1,79 @@
+---
+layout: profile
+title: CV
+nav: cv
+body_class: page-cv
+description: Curriculum vitae of Seayul Choi.
+---
+{%- assign p = site.data.profile -%}
+{%- assign pdf = p.cv.file | relative_url -%}
+
+<main id="content" class="sheet">
+  <div class="sheet-head">
+    <span class="sheet-crumb"><i class="dot" aria-hidden="true"></i>{{ p.name }} / CV</span>
+  </div>
+
+  <section class="cv-head" aria-labelledby="cv-title">
+    <div>
+      <p class="eyebrow">Curriculum vitae</p>
+      <h1 id="cv-title" class="display">Curriculum Vitae</h1>
+      <p class="muted">{{ p.cv.summary }} Last updated {{ p.cv.updated | date: '%b %-d, %Y' }}.</p>
+    </div>
+    <p class="linkrow">
+      <a href="{{ pdf }}" target="_blank" rel="noopener">Open in new tab <span aria-hidden="true">↗</span></a>
+      <a href="{{ pdf }}" download>Download PDF <span aria-hidden="true">↓</span></a>
+    </p>
+  </section>
+
+  <!-- Pages are drawn with PDF.js so the CV also shows on phones (Android Chrome
+       cannot display a PDF inside an iframe). Falls back to the browser's viewer. -->
+  <div class="pdf-pages" data-pdf="{{ pdf }}" data-title="{{ p.name }} — CV (PDF)">
+    <p class="pdf-loading muted small">Loading CV…</p>
+    <noscript>
+      <div class="pdf-frame"><iframe src="{{ pdf }}#view=FitH" title="{{ p.name }} — CV (PDF)"></iframe></div>
+    </noscript>
+  </div>
+  <div class="sheet-foot">
+    <a href="#">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</main>
+
+<script type="module">
+  const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  const box = document.querySelector('[data-pdf]');
+
+  const useBrowserViewer = () => {
+    const frame = document.createElement('div');
+    frame.className = 'pdf-frame';
+    const iframe = document.createElement('iframe');
+    iframe.src = box.dataset.pdf + '#view=FitH';
+    iframe.title = box.dataset.title;
+    frame.appendChild(iframe);
+    box.replaceChildren(frame);
+  };
+
+  try {
+    const pdfjs = await import(PDFJS + 'pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+    const doc = await pdfjs.getDocument(box.dataset.pdf).promise;
+    const width = box.clientWidth;
+    const ratio = window.devicePixelRatio || 1;
+    const pages = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const page = await doc.getPage(n);
+      const scale = (width / page.getViewport({ scale: 1 }).width) * ratio;
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', `CV, page ${n} of ${doc.numPages}`);
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      pages.push(canvas);
+    }
+    box.replaceChildren(...pages);
+  } catch (err) {
+    console.warn('PDF.js could not render the CV; using the browser viewer instead.', err);
+    useBrowserViewer();
+  }
+</script>

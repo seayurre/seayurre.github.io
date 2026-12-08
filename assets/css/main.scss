@@ -36,3 +36,31 @@ $brand-color: map-get($brand-colors, "orangered");
 $content-width: {{ site.content_width | default: '920px' }};
 
 @import "yat";
+
+// Site-wide Main / Blog / CV links in the blog header (see _includes/views/header.html)
+.site-nav {
+  .nav-sep {
+    display: inline-block;
+    width: 1px;
+    height: 1em;
+    margin-right: 24px;
+    vertical-align: middle;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  .page-link.is-active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  @include media-query($on-laptop) {
+    .nav-sep {
+      display: block;
+      width: auto;
+      height: 1px;
+      padding: 0;
+      margin: 6px 25px;
+    }
+  }
+}

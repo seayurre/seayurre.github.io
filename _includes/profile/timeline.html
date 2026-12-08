@@ -1,0 +1,22 @@
+{%- comment -%}
+  A vertical timeline. Pass items from _data/profile.yml:
+  {% include profile/timeline.html items=site.data.profile.research %}
+{%- endcomment -%}
+<ol class="timeline">
+  {%- for item in include.items %}
+  <li class="timeline-item">
+    <div class="timeline-when">
+      <span>{{ item.period }}</span>
+      {%- if item.current %}<span class="tag tag-outline">Current</span>{% endif %}
+    </div>
+    <div class="timeline-body">
+      <h4>{{ item.title }}</h4>
+      {%- if item.org %}<p class="timeline-org">{{ item.org }}</p>{% endif %}
+      {%- for point in item.points %}
+      <p>{{ point }}</p>
+      {%- endfor %}
+      {%- if item.badge %}<span class="tag tag-accent">{{ item.badge }}</span>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

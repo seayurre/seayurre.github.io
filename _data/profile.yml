@@ -1,0 +1,149 @@
+# ---------------------------------------------------------------------------
+# 메인 소개 페이지(/)와 CV 페이지(/cv/)의 내용입니다.
+# 이 파일만 고치면 페이지 내용이 바뀝니다 (HTML은 index.html, cv/index.html).
+#
+# 초안 내용은 assets/cv/seayul-choi-cv.pdf (2025-02-20 버전) 기준입니다.
+# 학년·진행 중인 활동 등 바뀐 내용은 최신 정보로 고쳐 주세요.
+# ---------------------------------------------------------------------------
+
+name: Seayul Choi
+initials: SC
+tagline: Computing × Brain & Cognitive Science @ KAIST
+
+# 프로필 사진 경로. 비워 두면 이니셜(initials)로 표시됩니다.
+# 예: /assets/images/profile.jpg
+photo:
+
+# 상단 배너 이미지와 오른쪽 위 시계
+hero:
+  image: /assets/images/hero.jpg
+  alt: A city skyline at dusk, seen from above
+  place: Daejeon, KR
+  timezone: Asia/Seoul
+  timezone_label: KST
+
+greeting: Hello, I'm Seayul Choi.
+
+intro: >-
+  I'm an undergraduate at KAIST in the School of Computing, double majoring
+  in Brain and Cognitive Science. I'm interested in improving human life with
+  biosignals and deep learning. Along the way I co-founded a startup as a
+  front-end developer and spent a lot of time on hacking and cybersecurity.
+
+links:
+  - label: Email
+    url: mailto:sycseayul@kaist.ac.kr
+    external: true
+  - label: GitHub
+    url: https://github.com/seayurre
+    external: true
+  - label: Blog
+    url: /blog/
+  - label: CV
+    url: /cv/
+
+education:
+  - school: KAIST
+    detail: Korea Advanced Institute of Science and Technology
+    degree: B.S. in Computing · Brain and Cognitive Science (double major)
+    period: Feb 2023 – Present
+    location: Daejeon, Korea
+  - school: Hansung Science High School
+    degree: Early graduation
+    period: Mar 2021 – Feb 2023
+    location: Seoul, Korea
+
+interests:
+  - Biosignals (EEG, PPG)
+  - Deep learning
+  - Neuroscience
+  - Cybersecurity
+
+skills:
+  - group: Languages
+    items: C, C++, Python, Java, Dart, R, JavaScript
+  - group: Frameworks & tools
+    items: Flutter, Android Studio, Next.js
+
+research:
+  - title: Individual Study (Undergraduate Research)
+    org: NMAIL — Neuro-Machine Augmented Intelligence Lab, KAIST
+    period: Sep 2024 – Present
+    current: true
+    points:
+      - Studied methods for processing and analyzing biosignals such as EEG and PPG, to prepare research on applying deep learning to biosignals.
+      - Contributed to a project on predicting blood pressure from the PPG signal alone.
+      - Built the mobile and smartwatch apps used in the experiments.
+  - title: A Public-Key Cryptosystem Based on Cubic Functions
+    org: Hansung Science High School
+    period: Mar – Jul 2022
+    badge: Best Paper Award
+    points:
+      - Proposed a new type of public-key cryptosystem based on cubic functions, inspired by elliptic-curve cryptography.
+  - title: A* Search on Seoul's Road Network with Minkowski-Distance Heuristics
+    org: Hansung Science High School
+    period: Aug – Dec 2021
+    badge: Best Paper Award
+    points:
+      - Compared A* performance on Seoul's road network as the p-value of a Minkowski-distance heuristic changes.
+
+activities:
+  - title: Lecturer, Introduction to Hacking
+    org: Humanity/Leadership III program, KAIST
+    period: Feb 2025 – Present
+    current: true
+    points:
+      - Teaching the basics of hacking to KAIST freshmen.
+  - title: Samsung Shining Star
+    org: Samsung Electronics · Participant
+    period: Jul 2024
+    points:
+      - Semiconductor program for sophomores; played a key role in a team project designing a future semiconductor product.
+  - title: Gombal — KAIST Handicraft Club
+    org: Vice President (2024) & Core Member
+    period: Sep 2023 – Present
+    current: true
+    points:
+      - Hosted a handicraft exhibition and club events.
+      - Wrote the club's first official constitution and introduced a collaboration tool for club management.
+  - title: DADA Company
+    org: Co-founder · Front-end Developer
+    period: Jul 2023 – Mar 2024
+    points:
+      - Co-founded a startup and built a table-ordering app as the core front-end (Flutter) developer.
+  - title: GoN — KAIST Cybersecurity Club
+    org: Core Member
+    period: Mar 2023 – Present
+    current: true
+    points:
+      - Studying cryptography, cybersecurity and hacking; competing in the club CTF.
+
+awards:
+  - year: 2022
+    kind: Award
+    title: Best Paper Award (1st Prize)
+    by: Hansung Science High School
+  - year: 2022
+    kind: Award
+    title: Finalist, Samsung Humantech Paper Award
+  - year: 2022
+    kind: Scholarship
+    title: Hanseong Nobel Gifted Scholarship
+    by: Hanseong Son Jae Han Scholarship Foundation
+  - year: 2021
+    kind: Award
+    title: Best Paper Award (1st Prize)
+    by: Hansung Science High School
+  - year: 2018
+    kind: Award
+    title: Finalist, Edaily Coding Challenge
+
+contact:
+  text: For research, collaboration, or just to say hi, feel free to reach out.
+  email: sycseayul@kaist.ac.kr
+
+cv:
+  # PDF를 새 버전으로 바꿀 때는 같은 이름으로 덮어쓰고 updated만 고치면 됩니다.
+  file: /assets/cv/seayul-choi-cv.pdf
+  updated: 2025-02-20
+  summary: An English CV covering my education, research and activities.
