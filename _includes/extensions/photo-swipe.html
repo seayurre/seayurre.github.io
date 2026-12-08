@@ -17,6 +17,8 @@
 <script>
   function initPhotoSwipe() {
     var mainEl = document.querySelector("section.main");
+    // Pages without an article area (e.g. 404) have no images to wire up.
+    if (!mainEl) return;
 
     var imgEls = mainEl.querySelectorAll("img:not(.emoji)");
     imgEls.forEach((imgEl) => {
