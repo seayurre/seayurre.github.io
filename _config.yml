@@ -191,12 +191,15 @@ defaults:
 #   shortname: "Your Disqus username"
 
 # Gitment comments
-gitment:
-  username: "Your GitHub username"
-  repo: "The repo to store comments"
-  client_id: "Your client ID"
-  client_secret: "Your client secret"
-  redirect_uri: "Your redirect url"   # If you use a custom domain name
+# Turned off: these were placeholder values, so every post showed a broken
+# comment box. Gitment is also no longer maintained; use utterances below
+# if you want comments.
+# gitment:
+#   username: "Your GitHub username"
+#   repo: "The repo to store comments"
+#   client_id: "Your client ID"
+#   client_secret: "Your client secret"
+#   redirect_uri: "Your redirect url"   # If you use a custom domain name
 
 # Utterances comments
 # See https://utteranc.es/
