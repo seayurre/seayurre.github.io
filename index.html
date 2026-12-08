@@ -38,7 +38,7 @@ body_class: page-main
       {%- endif %}
     </div>
     <div>
-      <p class="idcard-name">{{ p.name }}</p>
+      <p class="idcard-name">{{ p.name }}{% if p.name_ko %} <span class="name-ko">{{ p.name_ko }}</span>{% endif %}</p>
       <p class="idcard-tagline">{{ p.tagline }}</p>
       <p class="linkrow">
         {%- for link in p.links %}
@@ -63,6 +63,9 @@ body_class: page-main
         {%- if edu.detail %}<p class="muted small">{{ edu.detail }}</p>{% endif %}
         <p>{{ edu.degree }}</p>
         <p class="muted small">{{ edu.period }} · {{ edu.location }}</p>
+        {%- for note in edu.notes %}
+        <p class="edu-note">{{ note }}</p>
+        {%- endfor %}
       </div>
       {%- endfor %}
     </section>
@@ -92,6 +95,24 @@ body_class: page-main
       <p class="eyebrow">01 / Research</p>
       <h2 id="research" class="h2">Research experience</h2>
       {% include profile/timeline.html items=p.research %}
+
+      <h3 class="h3 subhead">Publications</h3>
+      <ol class="pubs">
+        {%- assign me = '<strong>' | append: p.publications.me | append: '</strong>' -%}
+        {%- for pub in p.publications.items %}
+        <li>
+          <p class="pub-title">{{ pub.title }}</p>
+          <p class="pub-authors">{{ pub.authors | replace: p.publications.me, me }}</p>
+          <p class="pub-venue"><em>{{ pub.venue }}</em>, {{ pub.year }}</p>
+          <p class="pub-meta">
+            {%- if pub.status %}<span class="tag tag-outline">{{ pub.status }}</span>{% endif %}
+            {%- for link in pub.links %}
+            <a class="textlink" href="{{ link.url }}" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>
+            {%- endfor %}
+          </p>
+        </li>
+        {%- endfor %}
+      </ol>
     </section>
 
     <section class="ruled" aria-labelledby="awards">
@@ -109,16 +130,24 @@ body_class: page-main
     </section>
   </div>
 
-  <!-- Activities + blog -->
+  <!-- Work + activities, with the blog alongside -->
   <div class="grid-split">
-    <section class="ruled" aria-labelledby="activities">
-      <p class="eyebrow">03 / Experience</p>
-      <h2 id="activities" class="h2">Activities &amp; experience</h2>
-      {% include profile/timeline.html items=p.activities %}
-    </section>
+    <div>
+      <section class="ruled" aria-labelledby="work">
+        <p class="eyebrow">03 / Experience</p>
+        <h2 id="work" class="h2">Work experience</h2>
+        {% include profile/timeline.html items=p.work %}
+      </section>
 
-    <section class="ruled" aria-labelledby="writing">
-      <p class="eyebrow">04 / Writing</p>
+      <section class="ruled section-gap" aria-labelledby="activities">
+        <p class="eyebrow">04 / Activities</p>
+        <h2 id="activities" class="h2">Extracurricular activities</h2>
+        {% include profile/timeline.html items=p.activities %}
+      </section>
+    </div>
+
+    <section class="ruled sticky-col" aria-labelledby="writing">
+      <p class="eyebrow">05 / Writing</p>
       <h2 id="writing" class="h2">From the blog</h2>
       <ul class="posts">
         {%- for post in site.posts limit: 4 %}
