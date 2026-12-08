@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+{%- assign profile = site.data.profile -%}
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  {% seo title=false %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
+  {%- feed_meta %}
+  <script>
+    // Apply the saved (or system) colour theme before the page paints.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  {%- if jekyll.environment == 'production' and site.google_analytics -%}
+  {%- include extensions/google-analytics.html -%}
+  {%- endif %}
+</head>
+
+<body class="{{ page.body_class }}">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">{{ profile.name }}</a>
+
+      <nav class="topnav" aria-label="Main">
+        {%- for item in site.data.navigation.main %}
+        <a href="{{ item.url | relative_url }}"{% if page.nav == item.key %} class="is-active" aria-current="page"{% endif %}>{{ item.title }}</a>
+        {%- endfor %}
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Light / Dark">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  {{ content }}
+
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ profile.name }}</span>
+      <span class="site-foot-links">
+        <a href="https://github.com/seayurre" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+
+      // Live clock in the hero corner (only on pages that have one).
+      var clock = document.querySelector('[data-clock]');
+      if (clock && window.Intl) {
+        var fmt = new Intl.DateTimeFormat('en-US', {
+          timeZone: clock.getAttribute('data-clock'),
+          weekday: 'short', month: 'short', day: 'numeric',
+          hour: 'numeric', minute: '2-digit'
+        });
+        var label = clock.getAttribute('data-clock-label');
+        var tick = function () { clock.textContent = fmt.format(new Date()) + ' ' + label; };
+        tick();
+        setInterval(tick, 30000);
+      }
+    })();
+  </script>
+</body>
+</html>

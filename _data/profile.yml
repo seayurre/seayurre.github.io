@@ -1,0 +1,172 @@
+# ---------------------------------------------------------------------------
+# 메인 소개 페이지(/)와 CV 페이지(/cv/)의 내용입니다.
+# 이 파일만 고치면 페이지 내용이 바뀝니다 (HTML은 index.html, cv/index.html).
+#
+# 내용은 assets/cv/seayul-choi-cv.pdf (2026-12-06 버전) 기준입니다.
+# ---------------------------------------------------------------------------
+
+name: Seayul Choi
+name_ko: 최시율
+initials: SC
+tagline: Junior @ KAIST · AI Development Specialist @ R.O.K. Navy
+
+# 프로필 사진 경로. 비워 두면 이니셜(initials)로 표시됩니다.
+# 예: /assets/images/profile.jpg
+photo:
+
+# 상단 배너 이미지와 오른쪽 위 시계
+hero:
+  image: /assets/images/hero.jpg
+  alt: A city skyline at dusk, seen from above
+  place: Daejeon, KR
+  timezone: Asia/Seoul
+  timezone_label: KST
+
+greeting: Hello, I'm Seayul Choi.
+
+intro: >-
+  I'm an undergraduate at KAIST majoring in Computer Science and Brain &
+  Cognitive Science, currently on leave while serving in the Republic of Korea
+  Navy as an AI Development Specialist. I'm also an undergraduate research
+  intern at KAIST NMAIL. My research interests span Bio-AI, brain–computer
+  interfaces, and information security.
+
+links:
+  - label: Email
+    url: mailto:sycseayul@kaist.ac.kr
+    external: true
+  - label: GitHub
+    url: https://github.com/seayurre
+    external: true
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/seayulchoi/
+    external: true
+  - label: Blog
+    url: /blog/
+  - label: CV
+    url: /cv/
+
+education:
+  - school: KAIST
+    detail: Korea Advanced Institute of Science and Technology
+    degree: B.S. in Computing · Brain and Cognitive Science (double major)
+    period: Feb 2023 – Present
+    location: Daejeon, Korea
+    notes:
+      - On leave of absence for military service since Mar 2026.
+  - school: Hansung Science High School
+    degree: Early graduation
+    period: Mar 2021 – Feb 2023
+    location: Seoul, Korea
+    notes:
+      - "Two student research projects, each awarded the school's Best Paper Award (1st Prize): Public Key Cryptography based on Cubic Function (2022) and A* Algorithm Performance on the Seoul Road Network with Minkowski-distance Heuristics (2021)."
+
+interests:
+  - Bio-AI
+  - Brain–computer interfaces
+  - Biosignals (EEG, PPG)
+  - Information security
+
+skills:
+  - group: Languages
+    items: C, C++, Python, Java, Dart, R, JavaScript
+  - group: Frameworks & tools
+    items: Flutter, Android Studio, Next.js
+
+research:
+  - title: Undergraduate Research Intern
+    org: NMAIL — Neuro-Machine Augmented Intelligence Lab, KAIST · Advisor Prof. Sungho Jo
+    period: Sep 2024 – Present
+    current: true
+    points:
+      - "MURFormer, a lightweight PPG denoising framework (under review, IEEE JBHI): surveyed related work, and implemented and benchmarked baseline models against the proposed method."
+      - Studied methods for processing and analyzing biosignals such as EEG and PPG, to prepare research on applying deep learning to biosignals.
+      - Contributed to a project on predicting blood pressure from the PPG signal alone.
+      - Built the mobile and smartwatch apps used in the experiments.
+
+# 저자 목록에서 `me`와 같은 이름은 굵게 표시됩니다.
+publications:
+  me: S. Choi
+  items:
+    - title: "MURFormer: Attention-Based Lightweight Multi-Scale Uncertainty-Guided Refinement Framework for PPG Denoising"
+      authors: H. Kwon, C. Hwang, S. Choi, and S. Jo
+      venue: IEEE Journal of Biomedical and Health Informatics (JBHI)
+      year: 2026
+      status: Under review
+      links:
+        - label: arXiv
+          url: https://arxiv.org/abs/2611.02715
+
+work:
+  - title: AI Development Specialist
+    org: Republic of Korea Navy · Specialized Technical Personnel
+    period: Mar 2026 – Nov 2027 (expected)
+    current: true
+    points:
+      - Selected through a competitive interview for the Navy's AI developer position while fulfilling mandatory military service.
+      - Developing AI-based software for internal Navy use and AI models for naval vessels.
+    badge: Chief of Naval Operations Award
+  - title: Undergraduate Teaching Assistant
+    org: KAIST
+    period: Sep – Dec 2025
+    points:
+      - Supported the undergraduate course CS.10001 Introduction to Programming.
+  - title: Student Lecturer, Introduction to Hacking
+    org: KAIST · Humanity/Leadership III Program
+    period: Feb – Jun 2025
+    points:
+      - Taught the fundamentals of hacking to KAIST freshmen.
+  - title: Co-founder & Front-end Developer
+    org: DADA Company
+    period: Jul 2023 – Mar 2024
+    points:
+      - Co-founded a startup with colleagues and built a table-ordering app as the core front-end (Flutter) developer.
+
+activities:
+  - title: Include — KAIST Artificial Intelligence Club
+    org: Core Member
+    period: Sep – Dec 2025
+    points:
+      - Presented and discussed recent AI research papers in the club's paper seminars.
+    badge: 2nd Place, HACKY-TALKY Hackathon
+  - title: GoN — KAIST Cybersecurity Club
+    org: Core Member
+    period: Mar 2023 – Present
+    current: true
+    points:
+      - Studying cryptography, cybersecurity and hacking; competing in the club CTF.
+  - title: Samsung Shining Star
+    org: Samsung Electronics · Participant
+    period: Jul 2024
+    points:
+      - Semiconductor program for sophomores; played a key role in a team project designing a future semiconductor product.
+
+awards:
+  - year: 2026
+    kind: Award
+    title: Chief of Naval Operations Award (1st Prize)
+    by: Navy & Marine Corps AI Competition
+  - year: 2025
+    kind: Award
+    title: 2nd Place, HACKY-TALKY Hackathon
+    by: Channel Corporation · 14 teams
+  - year: 2022
+    kind: Award
+    title: Finalist, Samsung Humantech Paper Award
+  - year: 2022
+    kind: Scholarship
+    title: Hanseong Nobel Gifted Scholarship
+    by: Hanseong Son Jae Han Scholarship Foundation
+  - year: 2018
+    kind: Award
+    title: Finalist, Edaily Coding Challenge
+
+contact:
+  text: For research, collaboration, or just to say hi, feel free to reach out.
+  email: sycseayul@kaist.ac.kr
+
+cv:
+  # PDF를 새 버전으로 바꿀 때는 같은 이름으로 덮어쓰고 updated만 고치면 됩니다.
+  file: /assets/cv/seayul-choi-cv.pdf
+  updated: 2026-12-06
+  summary: An English CV covering my education, research, publications and experience.

@@ -1,0 +1,12 @@
+# Site-wide top menu, shown on the intro page, the CV page and the blog.
+# `key` is matched against a page's `nav` front matter to mark the active item.
+main:
+  - key: main
+    title: Main
+    url: /
+  - key: blog
+    title: Blog
+    url: /blog/
+  - key: cv
+    title: CV
+    url: /cv/

@@ -1,8 +1,189 @@
 ---
-# Feel free to add content and custom Front Matter to this file.
-# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-
-layout: home
-title: Home
-banner: "/assets/images/banners/home.jpeg"
+layout: profile
+nav: main
+body_class: page-main
 ---
+{%- assign p = site.data.profile -%}
+
+{%- if p.hero.image %}
+<div class="hero">
+  <img src="{{ p.hero.image | relative_url }}" alt="{{ p.hero.alt | escape }}" width="2000" height="960">
+  <div class="hero-clock">
+    <span class="hero-place">{{ p.hero.place }}</span>
+    <span data-clock="{{ p.hero.timezone }}" data-clock-label="{{ p.hero.timezone_label }}"></span>
+  </div>
+</div>
+{%- endif %}
+
+<main id="content" class="sheet">
+  <div class="sheet-head">
+    <span class="sheet-crumb"><i class="dot" aria-hidden="true"></i>{{ p.name }} / About</span>
+  </div>
+
+  <!-- Profile -->
+  <section class="intro" aria-labelledby="hello">
+    <div>
+      <p class="eyebrow">Profile</p>
+      <h1 id="hello" class="display">{{ p.greeting }}</h1>
+    </div>
+    <p class="lede">{{ p.intro }}</p>
+  </section>
+
+  <div class="idcard">
+    <div class="avatar">
+      {%- if p.photo %}
+      <img src="{{ p.photo | relative_url }}" alt="{{ p.name }}">
+      {%- else %}
+      <span aria-hidden="true">{{ p.initials }}</span>
+      {%- endif %}
+    </div>
+    <div>
+      <p class="idcard-name">{{ p.name }}{% if p.name_ko %} <span class="name-ko">{{ p.name_ko }}</span>{% endif %}</p>
+      <p class="idcard-tagline">{{ p.tagline }}</p>
+      <p class="linkrow">
+        {%- for link in p.links %}
+        {%- if link.external %}
+        <a href="{{ link.url }}" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>
+        {%- else %}
+        <a href="{{ link.url | relative_url }}">{{ link.label }} <span aria-hidden="true">→</span></a>
+        {%- endif %}
+        {%- endfor %}
+      </p>
+    </div>
+  </div>
+
+  <!-- Education / interests / skills -->
+  <div class="grid-2 facts">
+    <section aria-labelledby="education">
+      <p class="eyebrow">Education</p>
+      <h2 id="education" class="h3">Where I study</h2>
+      {%- for edu in p.education %}
+      <div class="edu">
+        <h3 class="edu-school">{{ edu.school }}</h3>
+        {%- if edu.detail %}<p class="muted small">{{ edu.detail }}</p>{% endif %}
+        <p>{{ edu.degree }}</p>
+        <p class="muted small">{{ edu.period }} · {{ edu.location }}</p>
+        {%- for note in edu.notes %}
+        <p class="edu-note">{{ note }}</p>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+    </section>
+
+    <section aria-labelledby="interests">
+      <p class="eyebrow">Interests</p>
+      <h2 id="interests" class="h3">What I'm curious about</h2>
+      <ul class="chips">
+        {%- for interest in p.interests %}
+        <li>{{ interest }}</li>
+        {%- endfor %}
+      </ul>
+
+      <p class="eyebrow eyebrow-gap">Technical skills</p>
+      <dl class="skills">
+        {%- for skill in p.skills %}
+        <dt>{{ skill.group }}</dt>
+        <dd>{{ skill.items }}</dd>
+        {%- endfor %}
+      </dl>
+    </section>
+  </div>
+
+  <!-- Research + awards -->
+  <div class="grid-split">
+    <section class="ruled" aria-labelledby="research">
+      <p class="eyebrow">01 / Research</p>
+      <h2 id="research" class="h2">Research experience</h2>
+      {% include profile/timeline.html items=p.research %}
+
+      <h3 class="h3 subhead">Publications</h3>
+      <ol class="pubs">
+        {%- assign me = '<strong>' | append: p.publications.me | append: '</strong>' -%}
+        {%- for pub in p.publications.items %}
+        <li>
+          <p class="pub-title">{{ pub.title }}</p>
+          <p class="pub-authors">{{ pub.authors | replace: p.publications.me, me }}</p>
+          <p class="pub-venue"><em>{{ pub.venue }}</em>, {{ pub.year }}</p>
+          <p class="pub-meta">
+            {%- if pub.status %}<span class="tag tag-outline">{{ pub.status }}</span>{% endif %}
+            {%- for link in pub.links %}
+            <a class="textlink" href="{{ link.url }}" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>
+            {%- endfor %}
+          </p>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+
+    <section class="ruled" aria-labelledby="awards">
+      <p class="eyebrow">02 / Recognition</p>
+      <h2 id="awards" class="h2">Awards &amp; honors</h2>
+      <ul class="awards">
+        {%- for award in p.awards %}
+        <li>
+          <p class="eyebrow">{{ award.kind }} · {{ award.year }}</p>
+          <h4>{{ award.title }}</h4>
+          {%- if award.by %}<p class="muted small">{{ award.by }}</p>{% endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <!-- Work + activities, with the blog alongside -->
+  <div class="grid-split">
+    <div>
+      <section class="ruled" aria-labelledby="work">
+        <p class="eyebrow">03 / Experience</p>
+        <h2 id="work" class="h2">Work experience</h2>
+        {% include profile/timeline.html items=p.work %}
+      </section>
+
+      <section class="ruled section-gap" aria-labelledby="activities">
+        <p class="eyebrow">04 / Activities</p>
+        <h2 id="activities" class="h2">Extracurricular activities</h2>
+        {% include profile/timeline.html items=p.activities %}
+      </section>
+    </div>
+
+    <section class="ruled sticky-col" aria-labelledby="writing">
+      <p class="eyebrow">05 / Writing</p>
+      <h2 id="writing" class="h2">From the blog</h2>
+      <ul class="posts">
+        {%- for post in site.posts limit: 4 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            <span class="eyebrow">{{ post.date | date: '%b %-d, %Y' }}{% if post.categories.size > 0 %} · {{ post.categories | first }}{% endif %}</span>
+            <span class="post-title">{{ post.title }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+      <a class="textlink" href="{{ '/blog/' | relative_url }}">All posts <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+
+  <!-- Contact + CV -->
+  <div class="grid-2 closing">
+    <section aria-labelledby="contact">
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact" class="h3">Contact</h2>
+      <p>{{ p.contact.text }}</p>
+      <a class="textlink" href="mailto:{{ p.contact.email }}">{{ p.contact.email }} <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section aria-labelledby="cv">
+      <p class="eyebrow">Curriculum vitae</p>
+      <h2 id="cv" class="h3">CV</h2>
+      <p>{{ p.cv.summary }} <span class="muted">Last updated {{ p.cv.updated | date: '%b %-d, %Y' }}.</span></p>
+      <p class="linkrow">
+        <a href="{{ '/cv/' | relative_url }}">View CV <span aria-hidden="true">→</span></a>
+        <a href="{{ p.cv.file | relative_url }}" download>Download PDF <span aria-hidden="true">↓</span></a>
+      </p>
+    </section>
+  </div>
+
+  <div class="sheet-foot">
+    <a href="#">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</main>

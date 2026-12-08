@@ -1,3 +1,30 @@
 ---
 layout: 404
 ---
+
+<script>
+  // The blog moved from / to /blog/. Forward old links to their new address:
+  //   /<category>/<yyyy>/<mm>/<dd>/<title>.html  ->  /blog/<category>/<yyyy>/<mm>/<dd>/<title>.html
+  //   /archives.html, /categories.html, /tags.html, /about.html, /about/  ->  /blog/...
+  (function () {
+    var blog = '{{ "/blog" | relative_url }}';
+    var base = '{{ "" | relative_url }}';
+    var path = window.location.pathname.slice(base.length);
+    var moved = {
+      '/archives.html': '/archives.html',
+      '/categories.html': '/categories.html',
+      '/tags.html': '/tags.html',
+      '/about.html': '/about.html',
+      '/about/': '/about.html'
+    };
+    var target = null;
+    if (moved[path]) {
+      target = blog + moved[path];
+    } else if (path.indexOf('/blog/') !== 0 && /^\/[^/]+\/\d{4}\/\d{2}\/\d{2}\/[^/]+$/.test(path)) {
+      target = blog + path;
+    }
+    if (target) {
+      window.location.replace(target + window.location.search + window.location.hash);
+    }
+  })();
+</script>
